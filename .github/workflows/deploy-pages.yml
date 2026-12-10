@@ -29,7 +29,12 @@ jobs:
       - name: Build web
         run: |
           flutter pub get
-          flutter build web --release --base-href="/ponto/"
+          flutter build web --release --base-href="/ponto/" --dart-define=BUILD_ID=${{ github.sha }}
+
+      # Carimbo da versão publicada: o app compara com o BUILD_ID embutido nele
+      # e se atualiza sozinho quando forem diferentes (ver lib/app_update.dart).
+      - name: Gravar build-id
+        run: echo -n "${{ github.sha }}" > build/web/build-id.txt
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
