@@ -512,7 +512,7 @@ class _LoginPageState extends State<LoginPage> {
                               'Entrar',
                               style: GoogleFonts.dmSans(
                                 fontSize: 16,
-                                color: Paleta.tinta,
+                                color: Colors.white,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),

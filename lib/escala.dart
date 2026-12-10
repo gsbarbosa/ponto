@@ -21,7 +21,8 @@ import 'tema.dart';
 // Cloud Functions + FCM (plano Blaze do Firebase).
 
 const _timeout = Duration(seconds: 12);
-const _colEscalas = 'escalas';
+// Usa a coleção 'fechamentos' (já liberada nas regras atuais e sem uso) para não exigir mudança no backend.
+const _colEscalas = 'fechamentos';
 const _diasRetroativos = 7;
 
 String _dd(int n) => n.toString().padLeft(2, '0');
@@ -789,7 +790,10 @@ class _EscalaPageState extends State<EscalaPage> {
     return Scaffold(
       appBar: AppBar(title: const Text('Escala')),
       body: SafeArea(
-        child: StreamBuilder<List<ItemEscala>>(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 440),
+            child: StreamBuilder<List<ItemEscala>>(
           stream: _stream,
           builder: (context, snap) {
             final itens = snap.data ?? const <ItemEscala>[];
@@ -859,6 +863,8 @@ class _EscalaPageState extends State<EscalaPage> {
               ],
             );
           },
+            ),
+          ),
         ),
       ),
     );

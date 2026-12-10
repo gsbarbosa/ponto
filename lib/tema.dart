@@ -104,7 +104,7 @@ ThemeData temaSuave() {
       ),
     ),
     iconButtonTheme: IconButtonThemeData(
-      style: IconButton.styleFrom(foregroundColor: Paleta.tintaSuave),
+      style: IconButton.styleFrom(foregroundColor: Paleta.tinta),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
